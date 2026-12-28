@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://android.com"
+    xmlns:tools="http://android.com">
+
+    <!-- 核心硬件与后台服务权限 -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Android 11-16 自定义根目录存储管理权限（如 /storage/emulated/0/路过的风景） -->
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.front" android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher_fg"
+        android:label="行车记录助手"
+        android:requestLegacyExternalStorage="true"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AceDashcam">
+
+        <!-- 主界面 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 设置界面 -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="录像参数设置" />
+
+        <!-- ========================================================= -->
+        <!-- 供 MacroDroid 等自动化工具调用的 3 个独立透明程序活动 (Activity) -->
+        <!-- ========================================================= -->
+        <activity
+            android:name=".ToggleFrontActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="录像 - 切换前置"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.TransparentShortcut" />
+
+        <activity
+            android:name=".ToggleBackActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="录像 - 切换后置"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.TransparentShortcut" />
+
+        <activity
+            android:name=".StopAllActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="录像 - 全部停止"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.TransparentShortcut" />
+
+        <!-- 核心后台多路录制服务 -->
+        <service
+            android:name=".HouService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="camera|microphone" />
+
+        <!-- 下拉控制中心磁贴 1：后置录像 -->
+        <service
+            android:name=".BackDashcamTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_back"
+            android:label="后置录像"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+
+        <!-- 下拉控制中心磁贴 2：前置录像 -->
+        <service
+            android:name=".FrontDashcamTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_front"
+            android:label="前置录像"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+
+    </application>
+</manifest>
