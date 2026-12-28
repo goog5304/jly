@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://android.com"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FA"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="选择要配置的摄像头"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgSide"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:orientation="horizontal">
+            <RadioButton android:id="@+id/rbSideBack" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:checked="true" android:text="后置摄像头" />
+            <RadioButton android:id="@+id/rbSideFront" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="前置摄像头" />
+        </RadioGroup>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="画质分辨率" android:textStyle="bold" />
+        <RadioGroup android:id="@+id/rgResolution" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <RadioButton android:id="@+id/rbRes4K" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="4K (2160P)" />
+            <RadioButton android:id="@+id/rbRes1080" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="1080P" />
+        </RadioGroup>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="录制帧率" android:textStyle="bold" />
+        <RadioGroup android:id="@+id/rgFps" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <RadioButton android:id="@+id/rbFps30" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="30 fps" />
+            <RadioButton android:id="@+id/rbFps60" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="60 fps" />
+            <RadioButton android:id="@+id/rbFps120" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="120 fps" />
+        </RadioGroup>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="文件前缀" android:textStyle="bold" />
+        <EditText android:id="@+id/etPrefix" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="例如 rec_" android:inputType="text" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="命名规则" android:textStyle="bold" />
+        <RadioGroup android:id="@+id/rgNaming" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <RadioButton android:id="@+id/rbNamingYyyyMmDd" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="年月日时分秒 (20261228222030)" />
+            <RadioButton android:id="@+id/rbNamingMmDd" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="月日时分秒 (1228222030)" />
+            <RadioButton android:id="@+id/rbNamingSeq" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="日期_序号 (20261228_001)" />
+        </RadioGroup>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="文件后缀" android:textStyle="bold" />
+        <RadioGroup android:id="@+id/rgExt" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <RadioButton android:id="@+id/rbExtMp4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text=".mp4" />
+            <RadioButton android:id="@+id/rbExtMkv" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text=".mkv" />
+        </RadioGroup>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="保存路径" android:textStyle="bold" />
+        <EditText android:id="@+id/etSavePath" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="/storage/emulated/0/路过的风景" android:inputType="textUri" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Button android:id="@+id/btnPickFolder" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:layout_weight="1" android:text="选择路径" />
+            <Button android:id="@+id/btnOpenFolder" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_weight="1" android:text="打开文件夹" />
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="循环录制切片时长" android:textStyle="bold" />
+        <RadioGroup android:id="@+id/rgSlice" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <RadioButton android:id="@+id/rbSlice3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="3分钟" />
+            <RadioButton android:id="@+id/rbSlice5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="5分钟" />
+            <RadioButton android:id="@+id/rbSlice10" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="10分钟" />
+        </RadioGroup>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="文件夹容量上限" android:textStyle="bold" />
+        <RadioGroup android:id="@+id/rgQuota" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <RadioButton android:id="@+id/rbQuota20" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="20G" />
+            <RadioButton android:id="@+id/rbQuota50" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="50G" />
+            <RadioButton android:id="@+id/rbQuota100" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="100G" />
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/btnSaveSettings"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="24dp"
+            android:backgroundTint="#1E88E5"
+            android:text="保存当前摄像头设置"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>
